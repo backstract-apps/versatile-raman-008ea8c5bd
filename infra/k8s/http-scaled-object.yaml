@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: versatile-raman-008ea8c5bd-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-1a8e5e-coll-12d7fbbdea1b4f799bf94ae66bd4fd2f/ # e.g. /infallible-naveen-... versatile-raman-008ea8c5bd/
+  scaleTargetRef:
+    name: versatile-raman-008ea8c5bd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: versatile-raman-008ea8c5bd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
